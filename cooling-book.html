@@ -46,10 +46,8 @@ p{margin:0 0 14px;max-width:68ch}
 .goal b{display:block;font:700 14px var(--disp);letter-spacing:.14em;text-transform:uppercase;color:var(--cold)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;margin:16px 0}
 .toc{display:grid;gap:8px;margin:14px 0}
-.toc a,.toc div{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;padding:10px 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);text-decoration:none;color:var(--ink)}
+.toc a,.toc div{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center;padding:10px 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);text-decoration:none;color:var(--ink)}
 .toc .num{font:700 24px var(--disp);color:var(--cold)}
-.toc .st{font:600 13px var(--body);color:var(--muted)}
-.toc .st.ready{color:var(--ok)}
 .toc div{opacity:.82}
 ol.steps{list-style:none;counter-reset:s;padding:0;margin:14px 0}
 ol.steps>li{counter-increment:s;position:relative;padding:14px 16px 14px 62px;background:var(--card);border:1px solid var(--line);border-radius:10px;margin-bottom:10px}
@@ -123,7 +121,7 @@ footer{padding:30px 0 60px;color:var(--muted);font-size:15px;border-top:1px soli
 <body>
 <header class="top"><div class="wrap">
   <a class="brand" href="#top">Data Center Cooling Step by Step</a>
-  <nav class="n" aria-label="Sections"><a href="#contents">Contents</a><a href="#ch1">Chapter 1</a><a href="#ch2">Chapter 2</a><a href="#ch3">Chapter 3</a><a href="#ch4">Chapter 4</a><a href="#ch5">Chapter 5</a><a href="#ch6">Chapter 6</a><a href="#ch7">Chapter 7</a><a href="#ch8">Chapter 8</a><a href="#ch9">Chapter 9</a><a href="#ch10">Chapter 10</a><a href="#ch11">Chapter 11</a><a href="#about">About this draft</a></nav>
+  <nav class="n" aria-label="Sections"><a href="#contents">Contents</a><a href="#ch1">Chapter 1</a><a href="#ch2">Chapter 2</a><a href="#ch3">Chapter 3</a><a href="#ch4">Chapter 4</a><a href="#ch5">Chapter 5</a><a href="#ch6">Chapter 6</a><a href="#ch7">Chapter 7</a><a href="#ch8">Chapter 8</a><a href="#ch9">Chapter 9</a><a href="#ch10">Chapter 10</a><a href="#ch11">Chapter 11</a><a href="#about">About</a></nav>
 </div></header>
 
 <main id="top">
@@ -132,7 +130,7 @@ footer{padding:30px 0 60px;color:var(--muted);font-size:15px;border-top:1px soli
   <div class="eyebrow">A field manual for mechanical engineers</div>
   <h1>Data Center Cooling, Step by Step</h1>
   <p class="sub">Designing and managing chillers and HVAC construction for data centers, from the owner&rsquo;s first requirement to the day the system is handed over.</p>
-  <div class="chips"><span class="chip">By Emmanuel Igbokwe</span><span class="chip">11 chapters</span></div>
+  <div class="chips"><span class="chip">By Emmanuel Igbokwe</span><span class="chip">First Edition &middot; 2026</span><span class="chip">11 chapters</span></div>
 </div>
 
 <section class="blk" id="contents">
@@ -140,17 +138,17 @@ footer{padding:30px 0 60px;color:var(--muted);font-size:15px;border-top:1px soli
   <p>You are an early-career mechanical engineer. You have been handed a data center cooling job, and you need to know what to do on Monday. Each chapter gives you one job, the steps to do it in order, a worked example, a printable checklist, a calculator where the math is standard, and a short quiz.</p>
   <p>One fictional project, <b>Hall A</b>, runs through the whole book. You will watch it move from a customer&rsquo;s requirement to an equipment list, a purchase order, an installed plant and a signed handover.</p>
   <div class="toc">
-    <a href="#ch1"><span class="num">1</span><span>How a Data Center Cooling System Works</span><span class="st ready">Ready to review</span></a>
-    <a href="#ch2"><span class="num">2</span><span>Pre-Design: Requirements and Scope</span><span class="st ready">Ready to review</span></a>
-    <a href="#ch3"><span class="num">3</span><span>Heat Load, Capacity and System Selection</span><span class="st ready">Ready to review</span></a>
-    <a href="#ch4"><span class="num">4</span><span>Designing the Chilled Water Plant</span><span class="st ready">Ready to review</span></a>
-    <a href="#ch5"><span class="num">5</span><span>Designing Room and Rack Cooling</span><span class="st ready">Ready to review</span></a>
-    <a href="#ch6"><span class="num">6</span><span>Designing Liquid Cooling</span><span class="st ready">Ready to review</span></a>
-    <a href="#ch7"><span class="num">7</span><span>Equipment List, Specifications and the Basis of Design</span><span class="st ready">Ready to review</span></a>
-    <a href="#ch8"><span class="num">8</span><span>Procurement, Design Review and Submittals</span><span class="st ready">Ready to review</span></a>
-    <a href="#ch9"><span class="num">9</span><span>Managing Installation</span><span class="st ready">Ready to review</span></a>
-    <a href="#ch10"><span class="num">10</span><span>Testing, Commissioning and Handover</span><span class="st ready">Ready to review</span></a>
-    <a href="#ch11"><span class="num">11</span><span>The Installation Playbook: From the Day the Chillers Arrive</span><span class="st ready">Ready to review</span></a>
+    <a href="#ch1"><span class="num">1</span><span>How a Data Center Cooling System Works</span></a>
+    <a href="#ch2"><span class="num">2</span><span>Pre-Design: Requirements and Scope</span></a>
+    <a href="#ch3"><span class="num">3</span><span>Heat Load, Capacity and System Selection</span></a>
+    <a href="#ch4"><span class="num">4</span><span>Designing the Chilled Water Plant</span></a>
+    <a href="#ch5"><span class="num">5</span><span>Designing Room and Rack Cooling</span></a>
+    <a href="#ch6"><span class="num">6</span><span>Designing Liquid Cooling</span></a>
+    <a href="#ch7"><span class="num">7</span><span>Equipment List, Specifications and the Basis of Design</span></a>
+    <a href="#ch8"><span class="num">8</span><span>Procurement, Design Review and Submittals</span></a>
+    <a href="#ch9"><span class="num">9</span><span>Managing Installation</span></a>
+    <a href="#ch10"><span class="num">10</span><span>Testing, Commissioning and Handover</span></a>
+    <a href="#ch11"><span class="num">11</span><span>The Installation Playbook: From the Day the Chillers Arrive</span></a>
   </div>
 </section>
 
@@ -399,7 +397,7 @@ footer{padding:30px 0 60px;color:var(--muted);font-size:15px;border-top:1px soli
       <li>Forgetting that machines ordered for the whole campus may have long delivery times. Flag them early.</li>
     </ul></div>
 
-  <div class="box note"><b class="l">References to confirm</b>Owners often cite ASHRAE temperature guidelines for data equipment and the Uptime Institute tier ratings. Their current editions were <b>Not verified</b> for this draft. Read the owner&rsquo;s own copy and write the edition in your scope.</div>
+  <div class="box note"><b class="l">References to confirm</b>Owners often cite ASHRAE temperature guidelines for data equipment and the Uptime Institute tier ratings. Their current editions were <b>Not verified</b> in this edition. Read the owner&rsquo;s own copy and write the edition in your scope.</div>
 
   <h3>Checklist: scope is ready to confirm</h3>
   <ul class="chk" data-k="ch2">
@@ -687,7 +685,7 @@ footer{padding:30px 0 60px;color:var(--muted);font-size:15px;border-top:1px soli
       <li>Choosing a pipe by nominal size without checking the actual inside diameter.</li>
     </ul></div>
 
-  <div class="box note"><b class="l">References to confirm</b>Chiller efficiency ratings, energy code limits and pump and pipe criteria come from standards and the owner&rsquo;s own design criteria. Their current editions were <b>Not verified</b> for this draft. Read them and write the edition in your Basis of Design.</div>
+  <div class="box note"><b class="l">References to confirm</b>Chiller efficiency ratings, energy code limits and pump and pipe criteria come from standards and the owner&rsquo;s own design criteria. Their current editions were <b>Not verified</b> in this edition. Read them and write the edition in your Basis of Design.</div>
 
   <h3>Checklist: the plant design is ready</h3>
   <ul class="chk" data-k="ch4">
@@ -837,7 +835,7 @@ footer{padding:30px 0 60px;color:var(--muted);font-size:15px;border-top:1px soli
       <li>Forgetting that one failed fan or unit leaves the others working harder.</li>
     </ul></div>
 
-  <div class="box note"><b class="l">References to confirm</b>Server inlet temperature and humidity limits come from the server maker and from industry guidelines such as ASHRAE&rsquo;s thermal guidelines for data equipment. Their current editions were <b>Not verified</b> for this draft. Read the owner&rsquo;s copy and the server maker&rsquo;s data and write what you used in the Basis of Design.</div>
+  <div class="box note"><b class="l">References to confirm</b>Server inlet temperature and humidity limits come from the server maker and from industry guidelines such as ASHRAE&rsquo;s thermal guidelines for data equipment. Their current editions were <b>Not verified</b> in this edition. Read the owner&rsquo;s copy and the server maker&rsquo;s data and write what you used in the Basis of Design.</div>
 
   <h3>Checklist: the air side is ready</h3>
   <ul class="chk" data-k="ch5">
@@ -981,7 +979,7 @@ footer{padding:30px 0 60px;color:var(--muted);font-size:15px;border-top:1px soli
       <li>Leaving no isolation, so one leak shuts down a whole row.</li>
     </ul></div>
 
-  <div class="box note"><b class="l">References to confirm</b>Fluid quality, filtration and loop terminology come from the server and CDU makers and from industry guidance on liquid cooling. The current documents were <b>Not verified</b> for this draft. Get the makers&rsquo; requirements in writing and name them in the Basis of Design.</div>
+  <div class="box note"><b class="l">References to confirm</b>Fluid quality, filtration and loop terminology come from the server and CDU makers and from industry guidance on liquid cooling. The current documents were <b>Not verified</b> in this edition. Get the makers&rsquo; requirements in writing and name them in the Basis of Design.</div>
 
   <h3>Checklist: the liquid side is ready</h3>
   <ul class="chk" data-k="ch6">
@@ -1141,7 +1139,7 @@ footer{padding:30px 0 60px;color:var(--muted);font-size:15px;border-top:1px soli
       <li>Changing the design without a logged, approved decision.</li>
     </ul></div>
 
-  <div class="box note"><b class="l">References to confirm</b>The specification format, section numbering and control protocol come from the owner&rsquo;s standards and from the specification system the design team uses. Their current editions were <b>Not verified</b> for this draft. Ask for them and write what you used in the Basis of Design.</div>
+  <div class="box note"><b class="l">References to confirm</b>The specification format, section numbering and control protocol come from the owner&rsquo;s standards and from the specification system the design team uses. Their current editions were <b>Not verified</b> in this edition. Ask for them and write what you used in the Basis of Design.</div>
 
   <h3>Checklist: the documents are ready</h3>
   <ul class="chk" data-k="ch7">
@@ -1270,7 +1268,7 @@ footer{padding:30px 0 60px;color:var(--muted);font-size:15px;border-top:1px soli
   <h3>Step by step: plan the factory witness test</h3>
   <ol class="steps">
     <li><b class="t">Choose what is tested</b><p>Chillers and CDUs are common choices. The decision and the test list belong in the spec before the bid.</p></li>
-    <li><b class="t">Write the procedure</b><p>List the measurements: capacity and efficiency at the stated conditions, electrical readings, pressure and leak tests, control and alarm function, and sound or vibration if required. Chiller performance testing is often referenced to an industry rating standard such as AHRI 550/590. That reference is <b>Not verified</b> for this draft.</p></li>
+    <li><b class="t">Write the procedure</b><p>List the measurements: capacity and efficiency at the stated conditions, electrical readings, pressure and leak tests, control and alarm function, and sound or vibration if required. Chiller performance testing is often referenced to an industry rating standard such as AHRI 550/590. That reference is <b>Not verified</b> in this edition.</p></li>
     <li><b class="t">Set pass and fail rules in advance</b><p>Write the tolerance for each measurement and what happens on a miss: repair, retest, or reject.</p></li>
     <li><b class="t">Book the date and the team</b><p>Confirm the factory date, who attends, travel, and what the factory needs from you.</p></li>
     <li><b class="t">Run the test day</b><p>Bring the checklist, the approved submittal and the spec section. Witness the readings, record serial numbers, and photograph the nameplate.</p></li>
@@ -1415,7 +1413,7 @@ footer{padding:30px 0 60px;color:var(--muted);font-size:15px;border-top:1px soli
       <li>Reporting overall percent complete only. A system can hide a late item.</li>
     </ul></div>
 
-  <div class="box note"><b class="l">References to confirm</b>Safety rules, pressure test limits, flush standards and receiving time limits come from the contract, the spec, the makers and the law. Their current requirements were <b>Not verified</b> for this draft. Write what you used in your inspection and test plan.</div>
+  <div class="box note"><b class="l">References to confirm</b>Safety rules, pressure test limits, flush standards and receiving time limits come from the contract, the spec, the makers and the law. Their current requirements were <b>Not verified</b> in this edition. Write what you used in your inspection and test plan.</div>
 
   <h3>Checklist: installation is under control</h3>
   <ul class="chk" data-k="ch9">
@@ -1477,7 +1475,7 @@ footer{padding:30px 0 60px;color:var(--muted);font-size:15px;border-top:1px soli
   <p>Commissioning shows that the finished systems do what the Basis of Design says. It is the last chance to find a problem while the contractor is still on site and before IT load depends on the system. Every failure case you wrote in Chapter 7 gets tested here.</p>
 
   <h3>The levels of commissioning</h3>
-  <p>Many data center owners use five levels. Names and scope differ by owner, so confirm yours. The five-level naming is <b>Not verified</b> for this draft.</p>
+  <p>Many data center owners use five levels. Names and scope differ by owner, so confirm yours. The five-level naming is <b>Not verified</b> in this edition.</p>
   <div class="tw"><table>
     <tr><th>Level</th><th>What it covers</th><th>Where you have seen it</th></tr>
     <tr><td><b>1</b></td><td>Factory witness testing of equipment</td><td>Chapter 8</td></tr>
@@ -1558,7 +1556,7 @@ footer{padding:30px 0 60px;color:var(--muted);font-size:15px;border-top:1px soli
       <li>Running an integrated test with no one empowered to stop it.</li>
     </ul></div>
 
-  <div class="box note"><b class="l">References to confirm</b>Commissioning level definitions, test tolerances, instrument accuracy and the required handover documents come from the owner&rsquo;s commissioning plan and any standards it cites. Their current editions were <b>Not verified</b> for this draft. Write what you used into the commissioning plan.</div>
+  <div class="box note"><b class="l">References to confirm</b>Commissioning level definitions, test tolerances, instrument accuracy and the required handover documents come from the owner&rsquo;s commissioning plan and any standards it cites. Their current editions were <b>Not verified</b> in this edition. Write what you used into the commissioning plan.</div>
 
   <h3>Checklist: ready to hand over</h3>
   <ul class="chk" data-k="ch10">
@@ -1752,7 +1750,7 @@ footer{padding:30px 0 60px;color:var(--muted);font-size:15px;border-top:1px soli
     <li><b class="t">Assemble and seal each joint</b><p>Seal every joint, seam and penetration as the spec says. Keep a joint log.</p></li>
     <li><b class="t">Install the accessories</b><p>Dampers, turning vanes, access doors, test ports, flexible connections at fans and fire and smoke dampers where required. Fire and smoke dampers in fire-rated walls are inspected under the building code, which is <b>Not verified</b> here.</p></li>
     <li><b class="t">Keep the inside clean</b><p>Cover open ends daily. Clean before start-up if dirt entered. Use Tool 11.2 to check duct velocity.</p></li>
-    <li><b class="t">Test leakage before insulating</b><p>Test the sections the spec names and record the result. A common reference for duct construction and leakage is a sheet-metal industry standard. Its current edition is <b>Not verified</b> for this draft.</p></li>
+    <li><b class="t">Test leakage before insulating</b><p>Test the sections the spec names and record the result. A common reference for duct construction and leakage is a sheet-metal industry standard. Its current edition is <b>Not verified</b> in this edition.</p></li>
     <li><b class="t">Insulate and label</b><p>Insulate as drawn after the test. Label supply, return and direction.</p></li>
   </ol>
 
@@ -1822,7 +1820,7 @@ footer{padding:30px 0 60px;color:var(--muted);font-size:15px;border-top:1px soli
       <li>Leaving the as-built mark-ups to the end, when no one remembers where things went.</li>
     </ul></div>
 
-  <div class="box note"><b class="l">References to confirm</b>Refrigerant room safety and ventilation rules, electrical working clearances, backflow protection, tower water management, fire and smoke damper inspection, duct construction and leakage standards, and crane rules all come from codes and standards. Their current editions and your local adoption were <b>Not verified</b> for this draft. Read the ones that apply and name them in your inspection and test plan.</div>
+  <div class="box note"><b class="l">References to confirm</b>Refrigerant room safety and ventilation rules, electrical working clearances, backflow protection, tower water management, fire and smoke damper inspection, duct construction and leakage standards, and crane rules all come from codes and standards. Their current editions and your local adoption were <b>Not verified</b> in this edition. Read the ones that apply and name them in your inspection and test plan.</div>
 
   <h3>Checklist: the playbook</h3>
   <ul class="chk" data-k="ch11">
@@ -1879,12 +1877,12 @@ footer{padding:30px 0 60px;color:var(--muted);font-size:15px;border-top:1px soli
 </section>
 
 <section class="blk" id="about">
-  <h2>About this draft</h2>
-  <p>All eleven chapters are written and ready for your review. The appendix of checklists, a formula sheet and a glossary will follow after review. The formulas used (tons, BTU per hour, water flow, airflow) are standard engineering relationships. Any code, standard or edition mentioned is marked <b>Not verified</b> until its current text has been read. All project data in this book is fictional.</p>
+  <h2>About this book</h2>
+  <p>This book teaches the design and management of chillers and HVAC construction for data centers, step by step, for early-career mechanical engineers. The formulas used (tons, BTU per hour, water flow, airflow, pump power and others) are standard engineering relationships. Any code, standard or edition mentioned is marked <b>Not verified</b> until its current text has been read, so check the edition your owner and your jurisdiction require. All project data in this book, including Hall A and every bidder, price and equipment size, is fictional and exists only to show the method. This book is a practical guide for learning and planning. It is not engineering, legal or code-compliance advice. Confirm every requirement with the authority having jurisdiction and the equipment makers.</p>
 </section>
 </div>
 </main>
-<footer><div class="wrap">Data Center Cooling Step by Step &middot; by Emmanuel Igbokwe &middot; Draft</div></footer>
+<footer><div class="wrap">Data Center Cooling Step by Step &middot; by Emmanuel Igbokwe &middot; First Edition 2026 &middot; &copy; 2026 Emmanuel Igbokwe</div></footer>
 
 <script>
 (function(){
@@ -1944,7 +1942,7 @@ function scope(){
   if(!ofci)Q.push('Which items does the owner buy directly (OFCI)?');
   L.push('');L.push('OPEN QUESTIONS (add an owner and a date to each)');
   if(Q.length){Q.forEach(function(q,i){L.push((i+1)+'. '+q)})}else{L.push('None from the fields above. Confirm assumptions in writing with the owner.')}
-  L.push('');L.push('STATUS: Draft. Not confirmed by the owner.');
+  L.push('');L.push('STATUS: Awaiting owner confirmation.');
   $('s-out').textContent=L.join('\n');
 }
 $('s-go').addEventListener('click',scope);scope();
@@ -2098,5 +2096,5 @@ document.querySelectorAll('.q').forEach(function(q){
 });
 })();
 </script>
-<a href="index.html" id="xm-home" style="position:fixed;right:max(12px,env(safe-area-inset-right,0px));bottom:max(12px,env(safe-area-inset-bottom,0px));z-index:9999;padding:9px 14px;background:#12202B;color:#fff;font:600 14px system-ui,sans-serif;border-radius:999px;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.25)">&larr; Xemmas home</a></body>
+<a href="index.html" id="xm-home" style="position:fixed;right:max(12px,env(safe-area-inset-right,0px));bottom:max(12px,env(safe-area-inset-bottom,0px));z-index:9999;padding:9px 14px;background:#12202B;color:#fff;font:600 14px system-ui,sans-serif;border-radius:999px;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.25)">&larr; Xemmas home</a><a href="index.html" id="xm-home" style="position:fixed;right:max(12px,env(safe-area-inset-right,0px));bottom:max(12px,env(safe-area-inset-bottom,0px));z-index:9999;padding:9px 14px;background:#12202B;color:#fff;font:600 14px system-ui,sans-serif;border-radius:999px;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.25)">&larr; Xemmas home</a></body>
 </html>
