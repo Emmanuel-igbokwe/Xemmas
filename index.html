@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Xemmas</title>
+<title>Data Automation and Analysis · Xemmas</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
 /* Layout concept: a drawing set. Hero over a survey grid, then a sheet index where each book gets a title block. */
@@ -81,133 +81,33 @@ form button[disabled]{opacity:.6;cursor:progress}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #fstatus.err{color:#FF8A80}}
 :root[data-theme="dark"] #fstatus.err{color:#FF8A80}
 @media (max-width:820px){.contact,.row{grid-template-columns:minmax(0,1fr)}}
+
+.doors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;max-width:860px}
+.door{display:flex;flex-direction:column;gap:8px;padding:26px 26px 22px;background:var(--surface);border:1.5px solid var(--ink);text-decoration:none;color:var(--ink);min-height:200px}
+.door:hover{transform:translateY(-2px);border-color:var(--accent)}
+.door .tag{margin:0}
+.door h2{font-size:clamp(24px,3.2vw,32px);margin:0}
+.door p{margin:0;color:var(--muted);font-size:15.5px}
+.door .arrow{margin-top:auto;font-weight:600;color:var(--accent)}
+@media (max-width:820px){.doors{grid-template-columns:minmax(0,1fr)}.door{min-height:0}}
+@media (prefers-reduced-motion:reduce){.door:hover{transform:none}}
 </style>
 </head>
 <body>
 
 <header class="top"><div class="wrap">
-<a class="mark" href="#top">Xemmas<i>.</i></a>
-<nav aria-label="Books"><a href="facility-handbook.html">Facility Handbook</a><a href="data-center-book.html">Data Center Book</a><a href="cooling-book.html">Cooling Book</a><a href="#contact">Contact</a></nav>
+<a class="mark" href="index.html">Xemmas<i>.</i></a>
+<nav aria-label="Site"><a href="index.html">Home</a><a href="index.html#books">Books</a><a href="index.html#contact">Contact</a></nav>
 </div></header>
 
 <main id="top">
 <div class="hero"><div class="wrap">
-<p class="eyebrow">Three practitioner books · one set of drawings</p>
-<h1>Welcome to <span>Xemmas</span></h1>
-<p class="lede">Practical guides for the people who design, build, run and inspect buildings. Start with how data center projects really get delivered, how the cooling systems inside them are designed and installed, or how a facility is managed and inspected once people are inside it.</p>
-<div class="cta"><a class="btn pri" href="facility-handbook.html">Open the Facility Handbook</a><a class="btn" href="data-center-book.html">Open the Data Center Book</a><a class="btn" href="cooling-book.html">Open the Cooling Book</a></div>
+<p class="eyebrow">Xemmas · Data</p>
+<h1>Data Automation <span>and Analysis</span></h1>
 </div></div>
-
-<section id="books"><div class="wrap">
-<h2>Sheet index</h2>
-<p class="sub">Each book opens on its own page with its own chapter navigation. A button at the bottom corner brings you back here.</p>
-<div class="sheets">
-
-<article class="sheet">
-<div class="body">
-<p class="tag">Sheet A · Operate and inspect</p>
-<h3>The U.S. Facility Management and Building Inspection Handbook</h3>
-<p>How to manage, inspect and maintain schools, commercial and residential buildings and industrial sites. Every chapter follows the same 18-part format, from an opening scenario to field checklists, a quiz and sources, with Louisiana as the worked example.</p>
-<ul>
-<li>Foundations, building systems from structure to controls, the inspection process, and life safety, accessibility and healthy schools</li>
-<li>A risk-rating method, sample findings and corrective-action tracking</li>
-<li>Rules labeled Verified, Partly verified or Not verified, with the date checked</li>
-</ul>
-</div>
-<div class="tb"><div><b>Chapters</b>20 in 4 parts</div><div><b>Edition</b>First Edition</div><div><b>Year</b>2026</div></div>
-<div class="go"><a href="facility-handbook.html">Read the handbook <span aria-hidden="true">→</span></a></div>
-</article>
-
-<article class="sheet">
-<div class="body">
-<p class="tag">Sheet B · Build mission-critical</p>
-<h3>How Data Center Construction Projects Really Work</h3>
-<p>A project manager’s guide to delivering a data center: the business and the team, power and cooling, preconstruction, long-lead procurement, scheduling for speed to market, cost control, execution, quality and safety, and commissioning through turnover.</p>
-<ul>
-<li>Ten chapters plus a companion on AI and liquid cooling</li>
-<li>A Project Control Dashboard appendix</li>
-<li>The PM operating system: risk, rhythm, casebook and the first 90 days</li>
-</ul>
-</div>
-<div class="tb"><div><b>Chapters</b>10 + companion</div><div><b>Edition</b>First Edition</div><div><b>Year</b>2025</div></div>
-<div class="go"><a href="data-center-book.html">Read the book <span aria-hidden="true">→</span></a></div>
-</article>
-
-<article class="sheet">
-<div class="body">
-<p class="tag">Sheet C · Design and install</p>
-<h3>Data Center Cooling, Step by Step</h3>
-<p>A field manual for early-career mechanical engineers on designing and managing chillers and HVAC construction for data centers, from the owner’s first requirement to handover. One worked project runs through every chapter.</p>
-<ul>
-<li>Scope, load and system selection, chilled water plant, room cooling and liquid cooling design</li>
-<li>Equipment list, Basis of Design, procurement, submittals and factory witness tests</li>
-<li>An installation playbook from the day the chillers arrive, then commissioning and handover</li>
-<li>Calculators, checklists and quizzes in every chapter</li>
-</ul>
-</div>
-<div class="tb"><div><b>Chapters</b>11</div><div><b>Edition</b>Draft</div><div><b>Year</b>2026</div></div>
-<div class="go"><a href="cooling-book.html">Read the book <span aria-hidden="true">→</span></a></div>
-</article>
-
-</div>
-</div></section>
-
-<section style="padding-top:0"><div class="wrap">
-<h2>How the books fit together</h2>
-<p class="sub">A data center is the most demanding building a project team will deliver. The cooling system keeps it alive, and once it is open it becomes a facility that someone has to keep running.</p>
-<div class="fit">
-<div><h3>Build it</h3><p>Schedules, procurement, change orders and commissioning, written for the person responsible for the whole project. The cooling book goes deep on the mechanical side.</p></div>
-<div><h3>Keep it running</h3><p>Maintenance strategy, condition assessment, work orders and lifecycle cost for the years after turnover.</p></div>
-<div><h3>Prove it is safe</h3><p>Inspection methods, life safety, accessibility and environmental health, with findings that can be closed out.</p></div>
-</div>
-</div></section>
-
-<section id="contact" style="padding-block:0;border-top:1px solid var(--line)"><div class="wrap contact">
-<div><h2>Inquiries</h2><p>Questions about the books, training or consulting, or corrections to a chapter? Send a message and it goes straight to the author. Include the best address for a reply.</p></div>
-<form id="inq" novalidate>
-<div class="row"><label for="f-name">Name<input id="f-name" name="name" autocomplete="name" required></label>
-<label for="f-email">Your email<input id="f-email" name="email" type="email" autocomplete="email" required></label></div>
-<label for="f-topic">Topic<select id="f-topic" name="topic"><option>Facility Handbook</option><option>Data Center Book</option><option>Data Center Cooling Book</option><option>Training or consulting</option><option>Correction or feedback</option><option>Something else</option></select></label>
-<label for="f-msg">Message<textarea id="f-msg" name="message" required></textarea></label>
-<div class="hp" aria-hidden="true"><label>Leave empty<input name="_gotcha" tabindex="-1" autocomplete="off"></label><label>Leave empty<input type="checkbox" name="botcheck" tabindex="-1"></label></div>
-<button id="f-send" type="submit">Send inquiry</button>
-<p id="fstatus" role="status" aria-live="polite"></p>
-</form></div></section>
-<section style="padding-block:0;border-top:1px solid var(--line)"><div class="wrap author" style="padding-block:48px">
-<div><h2>About the author</h2></div>
-<div>
-<p>Emmanuel Igbokwe is a project manager and engineer based in Baton Rouge, Louisiana, with experience in capital projects, MEP and industrial equipment delivery, and public-sector facility programs. He holds graduate degrees in engineering from LSU and Southern University.</p>
-<p class="note">These books are practical guides for learning and planning. They are not legal, engineering or code-compliance advice. Always confirm requirements with your local authority.</p>
-</div>
-</div></section>
+<section><div class="wrap"></div></section>
 </main>
 
 <footer><div class="wrap"><span>Xemmas · by Emmanuel Igbokwe</span><span>© 2026 Emmanuel Igbokwe</span></div></footer>
-<script>
-/* Inquiry form. The author's email address is never placed in this page.
-   Messages go through Web3Forms, which forwards them to the address registered on that service. */
-var INQUIRY={endpoint:'https://api.web3forms.com/submit',accessKey:'38487634-91eb-4387-8072-f007529e709e'};
-(function(){
-var f=document.getElementById('inq'),st=document.getElementById('fstatus'),btn=document.getElementById('f-send');
-function say(t,c){st.textContent=t;st.className=c||''}
-if(!INQUIRY.endpoint){say('Preview: the inquiry form is not connected yet, so nothing is sent from this page.','')}
-f.addEventListener('submit',function(e){
- e.preventDefault();
- var n=f.name.value.trim(),m=f.email.value.trim(),g=f.message.value.trim();
- if(!n||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)||!g){say('Please add your name, a valid email and a message.','err');return}
- if(f._gotcha.value||f.botcheck.checked){say('Thanks, your message was sent.','ok');return}
- if(!INQUIRY.endpoint){say('This form is not connected yet, so your message was not sent.','err');return}
- var fd=new FormData(f);fd.append('_subject','Xemmas inquiry: '+f.topic.value);
- if(INQUIRY.accessKey){fd.append('access_key',INQUIRY.accessKey);fd.append('subject','Xemmas inquiry: '+f.topic.value)}
- btn.disabled=true;say('Sending...','');
- fetch(INQUIRY.endpoint,{method:'POST',body:fd,headers:{'Accept':'application/json'}})
-  .then(function(r){return r.json().catch(function(){return{}}).then(function(j){return r.ok&&j.success!==false})})
-  .then(function(ok){if(ok){f.reset();say('Thanks, your message was sent. You will get a reply at the address you gave.','ok')}else{say('Your message could not be sent. Please try again later.','err')}})
-  .catch(function(){say('Your message could not be sent. Check your connection and try again.','err')})
-  .then(function(){btn.disabled=false});
-});
-})();
-</script>
-
 </body>
 </html>
