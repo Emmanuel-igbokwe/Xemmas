@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Data Automation and Analysis · Xemmas</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout concept: a drawing set. Hero over a survey grid, then a sheet index where each book gets a title block. */
+:root{--bg:#EDF0F2;--surface:#F8FAFB;--ink:#12202B;--muted:#4E5F6C;--line:#C3CDD4;--accent:#0B6E6E;--accent-ink:#FFFFFF;--datum:#B87A12;--grid:rgba(18,32,43,.07);
+--display:'Bricolage Grotesque','Arial Narrow',system-ui,sans-serif;--body:'IBM Plex Sans',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,Menlo,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0C151C;--surface:#121E27;--ink:#E5EBEF;--muted:#9AABB7;--line:#2A3A46;--accent:#4CC1B8;--accent-ink:#06201E;--datum:#E0A23A;--grid:rgba(229,235,239,.06);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0C151C;--surface:#121E27;--ink:#E5EBEF;--muted:#9AABB7;--line:#2A3A46;--accent:#4CC1B8;--accent-ink:#06201E;--datum:#E0A23A;--grid:rgba(229,235,239,.06);color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:inherit}
+.top{border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px;flex-wrap:wrap}
+.mark{font-family:var(--display);font-weight:800;font-size:22px;letter-spacing:-.02em;text-decoration:none}
+.mark i{font-style:normal;color:var(--datum)}
+.top nav{display:flex;gap:18px;font-size:14px;font-weight:500;flex-wrap:wrap}
+.top nav a{text-decoration:none;color:var(--muted);padding:6px 0;border-bottom:2px solid transparent}
+.top nav a:hover,.top nav a:focus-visible{color:var(--ink);border-color:var(--accent);outline:none}
+.hero{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:32px 32px;border-bottom:1px solid var(--line)}
+.hero .wrap{padding-block:64px 56px}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 18px}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(44px,9vw,104px);line-height:.95;letter-spacing:-.035em;margin:0 0 22px;text-wrap:balance}
+h1 span{color:var(--accent)}
+.lede{max-width:60ch;font-size:19px;color:var(--ink);margin:0 0 28px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:13px 20px;font-weight:600;font-size:15px;text-decoration:none;border:1.5px solid var(--ink);color:var(--ink);background:transparent}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--datum);outline-offset:2px}
+section{padding-block:56px}
+h2{font-family:var(--display);font-weight:600;font-size:clamp(26px,4vw,38px);letter-spacing:-.02em;line-height:1.1;margin:0 0 8px;text-wrap:balance}
+.sub{color:var(--muted);max-width:62ch;margin:0 0 28px}
+.sheets{display:grid;align-items:stretch;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+.sheet{background:var(--surface);border:1.5px solid var(--ink);display:flex;flex-direction:column;min-width:0}
+.sheet .body{padding:24px 24px 20px;flex:1}
+.tag{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--datum);margin:0 0 10px}
+.sheet h3{font-family:var(--display);font-size:26px;line-height:1.1;letter-spacing:-.02em;margin:0 0 12px;font-weight:800;text-wrap:balance}
+.sheet p{margin:0 0 14px}
+.sheet ul{margin:0 0 6px;padding-left:20px;color:var(--muted)}
+.sheet li{margin-bottom:4px}
+.tb{min-height:80px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1.5px solid var(--ink);font-family:var(--mono);font-size:12px}
+.tb div{padding:10px 12px;border-right:1px solid var(--line);min-width:0}
+.tb div:last-child{border-right:0}
+.tb b{display:block;color:var(--muted);font-weight:400;text-transform:uppercase;letter-spacing:.08em;font-size:10.5px;margin-bottom:2px}
+.sheet .go{display:flex;border-top:1.5px solid var(--ink)}
+.sheet .go a{flex:1;padding:14px 20px;font-weight:600;text-decoration:none;background:var(--accent);color:var(--accent-ink);display:flex;justify-content:space-between;gap:12px}
+.sheet .go a:hover{filter:brightness(1.08)}
+.fit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:1px solid var(--line);background:var(--surface)}
+.fit div{padding:22px;border-right:1px solid var(--line);min-width:0}
+.fit div:last-child{border-right:0}
+.fit h3{font-family:var(--display);font-size:19px;margin:0 0 6px;letter-spacing:-.01em}
+.fit p{margin:0;color:var(--muted);font-size:15px}
+.author{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:32px}
+.author p{margin:0 0 12px;max-width:62ch}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+footer .wrap{padding-block:22px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.note{font-family:var(--mono);font-size:12px;color:var(--muted);margin-top:14px}
+@media (max-width:820px){.sheets,.author{grid-template-columns:minmax(0,1fr)}.fit{grid-template-columns:minmax(0,1fr)}.fit div{border-right:0;border-bottom:1px solid var(--line)}.fit div:last-child{border-bottom:0}.hero .wrap{padding-block:44px 40px}}
+@media (max-width:430px){.tb{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.tb div:nth-child(2){border-right:0}.tb div:nth-child(3){grid-column:1/-1;border-top:1px solid var(--line)}}
+@media (prefers-reduced-motion:reduce){.btn:hover{transform:none}}
+
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:32px;padding-block:56px}
+.contact p{margin:0 0 12px;max-width:46ch;color:var(--muted)}
+form{display:grid;gap:16px;background:var(--surface);border:1.5px solid var(--ink);padding:24px}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+label{display:grid;gap:6px;font-size:13px;font-weight:600;font-family:var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+input,select,textarea{font:400 16px/1.4 var(--body);color:var(--ink);background:var(--bg);border:1.5px solid var(--line);padding:11px 12px;width:100%;min-width:0;text-transform:none;letter-spacing:0;border-radius:0}
+textarea{min-height:140px;resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--datum);outline-offset:1px;border-color:var(--ink)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+form button{justify-self:start;font:600 15px var(--body);padding:13px 22px;background:var(--accent);color:var(--accent-ink);border:1.5px solid var(--accent);cursor:pointer}
+form button[disabled]{opacity:.6;cursor:progress}
+#fstatus{font-size:14px;min-height:1.4em;margin:0;max-width:none;color:var(--muted)}
+#fstatus.ok{color:var(--accent)}#fstatus.err{color:#B3261E}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #fstatus.err{color:#FF8A80}}
+:root[data-theme="dark"] #fstatus.err{color:#FF8A80}
+@media (max-width:820px){.contact,.row{grid-template-columns:minmax(0,1fr)}}
+
+.doors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;max-width:860px}
+.door{display:flex;flex-direction:column;gap:8px;padding:26px 26px 22px;background:var(--surface);border:1.5px solid var(--ink);text-decoration:none;color:var(--ink);min-height:200px}
+.door:hover{transform:translateY(-2px);border-color:var(--accent)}
+.door .tag{margin:0}
+.door h2{font-size:clamp(24px,3.2vw,32px);margin:0}
+.door p{margin:0;color:var(--muted);font-size:15.5px}
+.door .arrow{margin-top:auto;font-weight:600;color:var(--accent)}
+@media (max-width:820px){.doors{grid-template-columns:minmax(0,1fr)}.door{min-height:0}}
+@media (prefers-reduced-motion:reduce){.door:hover{transform:none}}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+<a class="mark" href="index.html">Xemmas<i>.</i></a>
+<nav aria-label="Site"><a href="index.html">Home</a><a href="index.html#books">Books</a><a href="index.html#contact">Contact</a></nav>
+</div></header>
+
+<main id="top">
+<div class="hero"><div class="wrap">
+<p class="eyebrow">Xemmas · Data</p>
+<h1>Data Automation <span>and Analysis</span></h1>
+</div></div>
+<section><div class="wrap">
+<h2>Dashboards</h2>
+<p class="sub">Working examples of data analysis and automation, built on synthetic data.</p>
+<div class="sheets">
+<article class="sheet">
+<div class="body">
+<p class="tag">Dashboard · Synthetic data</p>
+<h3>Xemmas Performance Management</h3>
+<p>An interactive performance dashboard for a public-sector department. Filter by department and reporting period, then select any chart point to see the records behind it.</p>
+<ul>
+<li>IT service, project portfolio, budget, process improvement and data quality views</li>
+<li>Forecasts with prediction intervals and a 6-month hold-out evaluation</li>
+<li>Data import checks, reports and export</li>
+</ul>
+</div>
+<div class="tb"><div><b>Views</b>11</div><div><b>Data</b>Synthetic</div><div><b>Type</b>Dashboard</div></div>
+<div class="go"><a href="performance-management.html">Open the dashboard <span aria-hidden="true">&rarr;</span></a></div>
+</article>
+</div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span>Xemmas · by Emmanuel Igbokwe</span><span>© 2026 Emmanuel Igbokwe</span></div></footer>
+</body>
+</html>
